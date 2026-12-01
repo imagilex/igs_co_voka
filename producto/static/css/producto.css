@@ -6,7 +6,7 @@
 }
 .muestra-color {
     height: 30px;
-    width: 125px;
+    width: 30px;
 }
 
 .tab-personalizacion {
@@ -15,9 +15,14 @@
 
 .tab-personalizacion .muestra-color {
     height: 30px;
-    width: 100px;
+    width: 30px;
 }
 
 .category-item {
     cursor: pointer;
+}
+
+.paleta_usuario .muestra-color {
+    height: 50px;
+    width: 50px;
 }

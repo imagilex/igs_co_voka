@@ -4,20 +4,9 @@
     <div class="card h-100">
         <img src="{{ MEDIA_URL }}{{ producto.fotografia }}" class="card-img-top" />
         <div class="card-body">
-            <h5 class="card-title">{{ producto }}</h5>
-            {% if producto.precio > 0 %}
-            <div class="text-center mb-2">
-                Desde:<br />
-                <span class="btn btn-outline-success rounded-pill">
-                    MXN ${{ producto.precio|intcomma }}
-                </span>
-            </div>
-            {% endif %}
-            <div class="text-center">
-                <button id="prod-{{ producto.pk }}" onclick="personalizar_producto({{ producto.pk }}, '{{ producto }}', '{{ MEDIA_URL }}{{ producto.imagen }}')" href="#" type="button" class="btn btn-warning rounded-pill p-3">
-                    ¡Personalízame!
-                </button>
-            </div>
+            <h5 class="card-title" onclick="personalizar_producto({{ producto.pk }}, '{{ producto }}', '{{ MEDIA_URL }}{{ producto.imagen }}')">
+                {{ producto }}
+            </h5>
         </div>
         <div class="card-footer">
             <small class="text-muted">

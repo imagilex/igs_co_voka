@@ -1,0 +1,11 @@
+<!-- producto/producto/display/cp_usr_opcprod.html start -->
+<div class="row">
+    <div class="col-sm-4 offset-sm-4">
+        <select class="form-select form-select-lg mb-3 border-0 text-center" name="campo-{{ campo.pk }}" id="campo-{{ campo.pk }}" autocomplete="off" onchange="actualiza_personalizacion();">
+            {% for opc in campo.opciones_material.opciones.all %}
+            <option value="{{ opc.material }}" class="text-center">{{ opc.material }}</option>
+            {% endfor %}
+        </select>
+    </div>
+</div>
+<!-- producto/producto/display/cp_usr_opcprod.html end -->
