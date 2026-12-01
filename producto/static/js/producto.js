@@ -170,7 +170,7 @@ let check_show_productos = (pk) => {
 let personalizar_producto_open_panel = () => {
     let pk = pp_pk;
     let nombre = pp_nombre;
-    openPanel($(`#producto-personalizacion-${pk}-template`).html(), `Personalizar Colores: ${nombre}`, true, null, 'modal-panel-message', false);
+    openPanel($(`#producto-personalizacion-${pk}-template`).html(), `${nombre}`, true, null, 'modal-panel-message', true);
     const el = document.getElementById('modal-panel-message');
     el.addEventListener('shown.bs.modal', () => {
         const dialog = el.querySelector('.modal-dialog');
@@ -259,10 +259,6 @@ let update_picture_color_2 = (input, id_svg) => {
     }
 }
 
-let update_selectable_values_label = () => $(`#label-producto-personalizado`).html(
-    Array.from($(`form#producto-personalizacion-form input.selectable-value`)).filter(
-        input => input.checked).map(input => input.value).join(","));
-
 let update_color_fields = () => {
     let pk = parseInt($("#producto-personalizacion-form #producto_pk").val());
     let campos_color = Object();
@@ -296,8 +292,8 @@ let crea_registro = (pk, completado=false) => {
     form.querySelectorAll('input[type="checkbox"][id^="btn-check-color-"]').forEach((el) => {
         if (el.id) colores[el.id] = el.checked;
     });
-    form.querySelectorAll('input[type="radio"][name^="campo-"]').forEach((el) => {
-        if (el.id) campos[el.id] = el.checked;
+    form.querySelectorAll('select[name^="campo-"]').forEach((el) => {
+        if (el.id) campos[el.id] = el.value;
     });
     form.querySelectorAll('input[type="checkbox"][name^="campo-"]').forEach((el) => {
         if (el.id) campos[el.id] = el.value;
@@ -324,9 +320,12 @@ let recupera_personalizacion = registro => {
         if(!valor) {
             return;
         }
-        if(objeto[0].nodeName.toLowerCase().trim() === "textarea") {
+        let nodeName = objeto[0].nodeName.toLowerCase().trim();
+        if(nodeName === "textarea") {
             $(objeto).val(valor);
-        } else if(objeto[0].nodeName.toLowerCase().trim() === "input") {
+        } else if(nodeName === "select") {
+            $(objeto).val(valor);
+        } else if(nodeName === "input") {
             if(objeto.attr('type').toLowerCase().trim() === "radio") {
                 $(objeto).attr('checked', true);
             } else if(objeto.attr('type').toLowerCase().trim() === "color") {
@@ -366,14 +365,11 @@ let display_fav_categories = () => {
     $(`div[data-category-id]`).parent().addClass('d-none');
     $(`div[data-category-id]`).parent().removeClass('d-block');
     JSON.parse(localStorage.getItem('fav_categories') || '[]').forEach(category_id => {
-        $(`div[data-category-id="${category_id}"]`).parent().addClass('d-block');
-        $(`div[data-category-id="${category_id}"]`).parent().removeClass('d-none');
+        $(`div[data-category-id="${category_id}"]`).parent().addClass('d-block').removeClass('d-none');
     });
     localStorage.setItem('show_fav_categories', 'true');
-    $(`#btn-display-fav-categorias`).addClass('d-none');
-    $(`#btn-display-fav-categorias`).removeClass('d-block');
-    $(`#btn-display-all-categorias`).addClass('d-block');
-    $(`#btn-display-all-categorias`).removeClass('d-none');
+    $(`#btn-display-fav-categorias`).addClass('d-none').removeClass('d-block');
+    $(`#btn-display-all-categorias`).addClass('d-block').removeClass('d-none');
 };
 
 let display_all_categories = () => {
@@ -387,10 +383,7 @@ let display_all_categories = () => {
 };
 
 let set_fav_category = (event, category_id) => {
-    if(event) {
-        event.stopPropagation();
-        event.preventDefault();
-    }
+    stopPropagation(event);
     let current_fav_categories = JSON.parse(localStorage.getItem('fav_categories') || '[]');
     if(!current_fav_categories.includes(category_id)) {
         current_fav_categories.push(category_id);
@@ -404,27 +397,19 @@ let set_fav_category = (event, category_id) => {
 }
 
 let unset_fav_category = (event, category_id) => {
-    if(event) {
-        event.stopPropagation();
-        event.preventDefault();
-    }
+    stopPropagation(event);
     let current_fav_categories = JSON.parse(localStorage.getItem('fav_categories') || '[]');
     if(current_fav_categories.includes(category_id)) {
         current_fav_categories = current_fav_categories.filter(id => id !== category_id);
         localStorage.setItem('fav_categories', JSON.stringify(current_fav_categories));
     }
     let div_category = $(`div[data-category-id="${category_id}"]`);
-    div_category.find(`div.start.active`).addClass('d-none');
-    div_category.find(`div.start.active`).removeClass('d-inline-block');
-    div_category.find(`div.start.inactive`).addClass('d-inline-block');
-    div_category.find(`div.start.inactive`).removeClass('d-none');
+    div_category.find(`div.start.active`).addClass('d-none').removeClass('d-inline-block');
+    div_category.find(`div.start.inactive`).addClass('d-inline-block').removeClass('d-none');
 }
 
 let display_category_items = (event, category_id) => {
-    if (event) {
-        event.stopPropagation();
-        event.preventDefault();
-    }
+    stopPropagation(event);
     let productos = $(`div.producto`);
     productos.addClass('d-none');
     productos = $(`div.producto[data-categoria="${category_id}"]`);
@@ -446,9 +431,7 @@ window.addEventListener('DOMContentLoaded', evt => {
     let current_fav_categories = JSON.parse(localStorage.getItem('fav_categories') || '[]');
     for(let category_id of current_fav_categories) {
         let div_category = $(`div[data-category-id="${category_id}"]`);
-        div_category.find(`div.start.inactive`).addClass('d-none');
-        div_category.find(`div.start.inactive`).removeClass('d-inline-block');
-        div_category.find(`div.start.active`).addClass('d-inline-block');
-        div_category.find(`div.start.active`).removeClass('d-none');
+        div_category.find(`div.start.inactive`).addClass('d-none').removeClass('d-inline-block');
+        div_category.find(`div.start.active`).addClass('d-inline-block').removeClass('d-none');
     }
 });

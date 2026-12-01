@@ -284,6 +284,13 @@ class DBIndex {
     }
 }
 
+let stopPropagation = event => {
+    if (event) {
+        event.stopPropagation();
+        event.preventDefault();
+    }
+};
+
 window.addEventListener('DOMContentLoaded', evt => {
 
     const sidebarToggle = document.body.querySelector('#sidebarToggle');
