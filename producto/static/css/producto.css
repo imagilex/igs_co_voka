@@ -26,3 +26,17 @@
     height: 50px;
     width: 50px;
 }
+
+.contenedor-parte-paleta>div label
+{
+    padding: 0 !important;
+    margin: 0 !important;
+}
+
+.contenedor-parte-paleta
+{
+    width: 155px;
+    background-color: #fff;
+    box-shadow: 5px 5px 10px #eee;
+    padding: 2px;
+}
