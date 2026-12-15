@@ -28,17 +28,19 @@
     </div>
 
     <div class="clearfix col-sm-6 offset-sm-3">
-        <button type="button" class="float-end btn btn-outline-secondary border-0" onclick="abre_campos_usuario()" title="Guardar diseño">
-            <i class="fa-regular fa-floppy-disk fa-2x"></i>
+        <button type="button" class="float-end btn btn-outline-secondary border-0" onclick="abre_campos_usuario()" title="Enviar diseño">
+            <i class="fa-regular fa-paper-plane"></i>
         </button>
     </div>
 
     <div id="campos-in">
 
     <div class="row">
-        <div class="col-sm-3 offset-sm-3">
+        <div class="col-sm-5 offset-sm-3">
 
             {% for parte in producto.partes.all %}
+
+                <div id="campos-parte-{{ parte.pk }}">
 
                 <div class="row">
                     <div class="col-6 col-sm-3">
@@ -59,10 +61,12 @@
                             {% endfor %}
                         </div>
 
+                        </div>
+
                 {% if parte.has_color_palette_fields %}
                 <div class="row">
                 <div class="col-6 col-sm-3">
-                    <button type="button" class="btn btn-outline-secondary border-0" onclick="" title="Limpiar colores no utilizados">
+                    <button type="button" class="btn btn-outline-secondary border-0" onclick="limpia_paleta_usuario({{ parte.pk }})" title="Limpiar colores no utilizados">
                         <i class="fa-solid fa-broom"></i>
                     </button>
                     <div class="paleta_usuario d-grid gap-0" style="grid-template-columns: repeat(5, 1fr);" id="paleta-parte-{{ parte.pk }}"></div>
@@ -73,7 +77,7 @@
             {% endfor %}
 
         </div>
-        <div class="col-sm-3">
+        <div class="col-sm-1">
 
             <div class="float-end btn-group" id="paletas-btn-group" role="group" aria-label="Paletas de color">
             {% for parte in producto.partes.all %}
@@ -84,36 +88,38 @@
                 </button>
                 {% endfor %}
             {% endif %}
+
             {% endfor %}
             </div>
 
             {% for parte in producto.partes.all %}
             {% if parte.has_color_palette_fields %}
             {% for paleta in parte.paletas_de_color.all %}
-            <div class="d-none contenedor-parte-paleta" id="contenedor-parte-paleta-{{ paleta.pk }}">
+            <div class="d-none contenedor-parte-paleta float-end" id="contenedor-parte-paleta-{{ paleta.pk }}">
 
                 <div class="clearfix">
                     <button type="button" class="float-end btn btn-outline-secondary border-0" onclick="hide_color_palettes(event)">
                         <i class="fa-solid fa-xmark fa-2x"></i>
                     </button>
-                    <p class="h5">{{ paleta }}</p>
+                    <p class="h6">{{ paleta }}</p>
                 </div>
-                <div class="d-grid gap-0" style="grid-template-columns: repeat(5, 1fr);">
+                <div class="d-grid" style="grid-template-columns: repeat(5, 1fr); overflow: auto;">
                     {% for color in paleta.opciones.all %}{% if color.activo %}
-                    <div>
+                    <div class="">
                         <input type="checkbox" class="btn-check" id="btn-check-color-{{ color.pk }}" value="{{ color.pk }}"
                             autocomplete="off"
                             onchange="update_paletas_user({{ parte.pk }}, {{ paleta.pk }}, '{{ color.color }}', {{ color.pk }}, this, '{{ paleta }}', '{{ color }}', '{{ color.codigo }}'); actualiza_personalizacion();" />
                         <label class="border-0 btn btn-outline-secondary text-start" for="btn-check-color-{{ color.pk }}" title="{{ color }}">
                             {% if color.imagen %}
-                            <img class="d-inline-block muestra-color rounded" src="{{ MEDIA_URL }}{{ color.imagen }}" />
+                            <img class="d-inline-block muestra-color" src="{{ MEDIA_URL }}{{ color.imagen }}" />
                             {% else %}
-                            <div class="d-inline-block muestra-color rounded" style="background-color: {{ color.color }};"></div>
+                            <div class="d-inline-block muestra-color" style="background-color: {{ color.color }};"></div>
                             {% endif %}
                         </label>
                     </div>
                     {% endif %}{% endfor %}
                 </div>
+
             </div>
             {% endfor %}
             {% endif %}

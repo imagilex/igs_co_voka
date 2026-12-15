@@ -224,7 +224,8 @@ let update_paletas_user = (parte, paleta, color, color_pk, obj, paleta_name, col
     if(obj.checked) {
         let radio_value = `${color}||${color_name}||${color_code}`;
         let label_content = `<div class="d-inline-block muestra-color rounded" style="background-color: ${ color };"></div>`;
-        let label = `<label class="border-0 btn btn-outline-secondary" for="btn-radio-color-${ color_pk }-paleta-usuario" title="${paleta_name} - ${color_name}">${label_content}</label>`;
+        let fn = `check_items_selected(${parte}, 'btn-radio-color-${color_pk }-paleta-usuario');`;
+        let label = `<label onclick="${fn}" class="border-0 btn btn-outline-secondary" for="btn-radio-color-${ color_pk }-paleta-usuario" title="${paleta_name} - ${color_name}">${label_content}</label>`;
         let radio = `<input type="radio" class="btn-check" name="paleta-parte-${ parte }-color-opc" id="btn-radio-color-${ color_pk }-paleta-usuario" value="${ radio_value }" autocomplete="off" />`;
         paleta_user.append($(radio));
         paleta_user.append($(label));
@@ -238,7 +239,8 @@ let update_picture_color = (check, pkparte, id_svg) => {
     let color_checked = Array.from($(`input[name="paleta-parte-${pkparte}-color-opc"]`)).filter(radio => radio.checked);
     check.checked = false;
     if(color_checked.length == 0) {
-        alert("Debe seleccionar al menos un color de la paleta de colores para personalizar el producto.");
+        check.value = '';
+        check.checked = true;
         return false;
     }
     let div_color = $(`label[for="${color_checked[0].id}"] div.muestra-color`)[0];
@@ -347,10 +349,14 @@ let check_personalizacion_pendiente = () => {
             let objeto = $(`#${id}`);
             if(!valor) {
                 return;
-            }if(objeto[0].nodeName.toLowerCase().trim() === "input" && objeto.attr('type').toLowerCase().trim() === "checkbox" && valor.split("||").length===3) {
+            }
+            if(objeto[0].nodeName.toLowerCase().trim() === "input" && objeto.attr('type').toLowerCase().trim() === "checkbox" && valor.split("||").length===3) {
                 $(`input[type="radio"][value="${valor}"]`).attr('checked', true);
             }
             objeto.trigger('change');
+            if (objeto[0].nodeName.toLowerCase().trim() === "input" && objeto.attr('type').toLowerCase().trim() === "checkbox" && valor.split("||").length === 3) {
+                $(`input[type="radio"][value="${valor}"]`).attr('checked', false);
+            }
         });
         objeto_personalizacion_pendiente = false;
     }

@@ -34,3 +34,33 @@ let abre_campos_usuario = () => {
     $(`#campos-in`).addClass('d-none');
     $(`#campos-usuario`).removeClass('d-none');
 }
+
+let check_items_selected = (idparte, idradio) => {
+    if (document.getElementById(idradio).checked) {
+        setTimeout(() => {
+            document.getElementById(idradio).checked = false;
+        }, 100);
+        return;
+    }
+
+    $(`#${idradio}`).prop('checked', true);
+    $selected_fields = $(`#campos-parte-${idparte} input[type=checkbox]:checked`);
+    if ($selected_fields.length > 0) {
+        for(item of $selected_fields) {
+            item.onchange();
+        }
+    }
+}
+
+let limpia_paleta_usuario = pkparte => {
+    let inputs_paleta = $(`#paleta-parte-${pkparte} input[type=radio]`);
+    let valores = new Set($(`#campos-parte-${pkparte} input[type=checkbox]`).map((idx, input) => input.value));
+    for(input of inputs_paleta) {
+        if (!valores.has(input.value)) {
+            id = input.id;
+            $(`#${id}`).remove();
+            $(`label[for="${id}"]`).remove();
+        }
+    }
+
+};
